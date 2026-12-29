@@ -1,13 +1,15 @@
 # grounded-rag
 
-**A tiny, dependency-free RAG demo with numeric-membership and lexical screening, including explicit tests of its semantic blind spots.**
+**“85% of participants discontinued.” Where did that number come from?** In this synthetic trial example, none of the retrieved passages contains 85%. The checker flags the number and points the reviewer to the sentence.
+
+Follow a question from document retrieval to a cited answer, then change the answer and inspect the report. The [screening tests](tests/test_screening.py) show why a claim that reverses the direction of an effect can still pass.
 
 [![Continuous integration](https://github.com/patrickiben/grounded-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickiben/grounded-rag/actions/workflows/ci.yml)
 &nbsp;·&nbsp; Python ≥ 3.9 &nbsp;·&nbsp; zero runtime dependencies &nbsp;·&nbsp; MIT
 
 [Run the example](#quickstart-no-install-no-dependencies) · [Python API](#programmatic-use) · [How retrieval works](#how-it-works) · [Compare tool-use checks](https://github.com/patrickiben/tool-grounded-agent)
 
-The loop is retrieve → extractive answer → numeric and lexical screening. The evaluator flags low word overlap, recognized numbers missing from the retrieved context, and simple negation mismatches. It is a deterministic review aid, not an entailment model.
+The demo selects sentences from the retrieved text and checks the answer for low word overlap, missing numeric support and simple negation mismatches. It runs locally in Python without an API key.
 
 > **Read this first:** passing lexical checks does not prove source support. Replacing “increased” with “decreased,” swapping units, or attaching a real number to a different claim can still pass. These limits are executable in `tests/test_screening.py`. The output says **PASSES LEXICAL CHECKS**; `.grounded` remains a compatibility alias for `.passes_lexical_checks`, with the same limited meaning. The negation heuristic can miss scope or flag benign differences; it is not a contradiction model. An empty answer fails with zero coverage. See [the numeric grammar and synchronization contract](NUMERIC_CONTRACT.md).
 
@@ -82,7 +84,7 @@ Three small, swappable pieces:
 | **Answer** | `answerer.py` | An **extractive stand-in for an LLM** — returns the retrieved sentences most relevant to the query. Copied from retrieved text, so the demo runs with no API key. Swap in a real model and the grounding check still applies. |
 | **Evaluate grounding** | `grounding.py` | The point of the project. Each nonempty answer sentence must share enough content words with a source, contain recognized numbers present in the context, and avoid a simple negation mismatch with its closest source. Findings include `unsupported_claim`, `ungrounded_number`, `numeric_format`, `possible_contradiction`, and `empty_answer`. None establishes entailment. |
 
-Why "extractive answerer"? So the **valuable, differentiated part — the grounding evaluator and the retrieval metrics — is fully real and runs anywhere**, instead of hiding behind an API key. The honest framing matters: this demonstrates the *evaluation harness*, not a production generator.
+Selecting existing sentences keeps the answer reproducible. You can change the retrieval settings, inspect which passages returned and see exactly what evidence the checker received.
 
 ---
 
@@ -121,7 +123,7 @@ Run `python -m pytest -q` (or just `python selftest.py`). CI checks Python 3.9, 
 
 ## Status & honesty note
 
-A **working proof-of-concept** on a synthetic corpus, not a production RAG system. The retriever is lexical (not semantic) and the answerer is extractive (not generative) — both deliberately, so the grounding evaluator can be demonstrated with zero dependencies. The contribution is a small, testable lexical/numeric screen with a declared boundary: some unsupported answers will pass.
+The corpus and questions are synthetic. The example scores describe those questions only. A human reviewer still needs to decide whether each source supports the meaning of the sentence.
 
 ## License
 
