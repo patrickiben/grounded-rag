@@ -2,8 +2,10 @@
 
 **A tiny, dependency-free RAG demo with numeric-membership and lexical screening, including explicit tests of its semantic blind spots.**
 
-![ci](https://github.com/patrickiben/grounded-rag/actions/workflows/ci.yml/badge.svg)
+[![Continuous integration](https://github.com/patrickiben/grounded-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/patrickiben/grounded-rag/actions/workflows/ci.yml)
 &nbsp;·&nbsp; Python ≥ 3.9 &nbsp;·&nbsp; zero runtime dependencies &nbsp;·&nbsp; MIT
+
+[Run the example](#quickstart-no-install-no-dependencies) · [Python API](#programmatic-use) · [How retrieval works](#how-it-works) · [Compare tool-use checks](https://github.com/patrickiben/tool-grounded-agent)
 
 The loop is retrieve → extractive answer → numeric and lexical screening. The evaluator flags low word overlap, recognized numbers missing from the retrieved context, and simple negation mismatches. It is a deterministic review aid, not an entailment model.
 
