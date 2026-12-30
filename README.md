@@ -107,7 +107,14 @@ grounded-rag/
 └── .github/workflows/ci.yml
 ```
 
-Run `python -m pytest -q` (or just `python selftest.py`). CI checks Python 3.9, 3.12 and 3.14 and imports an installed wheel in an isolated environment. Invalid settings or malformed source numeric formats raise `ValueError`; malformed answer formats yield a failing report.
+For the full test suite, install the development dependencies from the repository root.
+
+```bash
+python -m pip install '.[dev]'
+python -m pytest -q
+```
+
+CI checks Python 3.9, 3.12 and 3.14 and imports an installed wheel in an isolated environment. Invalid settings or malformed source numeric formats raise `ValueError`; malformed answer formats yield a failing report.
 
 ---
 
